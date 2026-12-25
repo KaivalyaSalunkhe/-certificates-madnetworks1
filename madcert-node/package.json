@@ -9,6 +9,7 @@
     "server": "node --watch server/index.js",
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/demo-build.mjs --netlify-only",
     "start": "node server/index.js",
     "build:demo": "vite build --mode demo && node scripts/demo-build.mjs"
   },

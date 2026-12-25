@@ -4,6 +4,9 @@ import { DEMO_CERTS, DEMO_SITE } from '../src/demoData.js';
 import { TYPES } from '../server/db.js';
 import { certificatePng } from '../server/image.js';
 
+// `npm run build` also runs this; do nothing unless we are on Netlify
+if (process.argv.includes('--netlify-only') && process.env.NETLIFY !== 'true') process.exit(0);
+
 const base = (process.env.DEMO_URL || process.env.URL || 'http://localhost:8888').replace(/\/$/, '');
 const site = { ...DEMO_SITE, base_url: base, types: TYPES };
 const html = readFileSync('dist/index.html', 'utf8');
